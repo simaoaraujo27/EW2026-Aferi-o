@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  .w3-card-4
+    header.w3-container.w3-teal
+      h1 Marca: #{marca}
+    .w3-container
+      .w3-panel.w3-leftbar.w3-border-teal
+        h2 Modelos Intervencionados
+        ul.w3-ul.w3-hoverable.w3-border
+          each m in modelos
+            li #{m}
+            
+      h2 Registos de Reparação para #{marca}
+      table.w3-table-all.w3-hoverable
+        tr
+          th ID
+          th Data
+          th Nome
+          th Matrícula
+          th Nº Intervenções
+        each r in lista
+          tr
+            td
+              a(href="/" + r._id) #{r._id}
+            td #{r.data}
+            td #{r.nome}
+            td #{r.viatura.matricula}
+            td #{r.nr_intervencoes}
+            
+    footer.w3-container.w3-teal
+      address
+        a.w3-button.w3-black.w3-margin(href="/") Voltar à página principal

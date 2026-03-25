@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:4.4.18
+    command: mongod --nojournal
+    ports:
+      - "27017:27017"
+
+  api-dados:
+    build: ./ex1
+    ports:
+      - "16025:16025"
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/autoRepair
+    depends_on:
+      - mongodb
+
+  interface:
+    build: ./ex2
+    ports:
+      - "16026:16026"
+    environment:
+      - API_URL=http://api-dados:16025/repairs
+    depends_on:
+      - api-dados

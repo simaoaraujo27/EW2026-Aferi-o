@@ -1,0 +1,24 @@
+{
+  "name": "ew2026-aferi-o",
+  "version": "1.0.0",
+  "description": "",
+  "main": "import_data.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simaoaraujo27/EW2026-Aferi-o.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/simaoaraujo27/EW2026-Aferi-o/issues"
+  },
+  "homepage": "https://github.com/simaoaraujo27/EW2026-Aferi-o#readme",
+  "dependencies": {
+    "mongodb": "^7.1.1"
+  }
+}

@@ -1,0 +1,55 @@
+# Relatório de Aferição - EngWeb2026
+
+## Autor
+- Nome: Simão Araújo
+- Data: 2026-03-25
+
+## Resumo Técnico
+
+O projeto consiste no desenvolvimento de um sistema de gestão de reparações automóveis, composto por uma API de dados (Exercício 1) e uma interface web (Exercício 2), orquestrados via Docker.
+
+### 1. Persistência de Dados e Setup
+- **Base de Dados**: MongoDB (versão 4.4.18).
+- **Importação**: Foi desenvolvido o script `import_data.js` que processa o ficheiro `reparacoes_clean.json` (após limpeza do dataset original) e povoa a coleção `repairs` na base de dados `autoRepair`.
+- **Compatibilidade (Arch Linux)**: Devido a problemas de sincronização de ficheiros no Docker em sistemas Arch, o serviço MongoDB foi configurado com o comando `mongod --nojournal` para garantir estabilidade.
+
+### 2. Exercício 1: API de Dados (ex1)
+- **Tecnologias**: Node.js, Express, Mongoose.
+- **Porta**: 16025.
+- **Funcionalidades**:
+  - `GET /repairs`: Listagem total.
+  - `GET /repairs/:id`: Consulta por identificador único (com validação de formato ObjectId).
+  - `GET /repairs?ano=YYYY`: Filtro por ano de intervenção.
+  - `GET /repairs?marca=VRUM`: Filtro por marca de veículo.
+  - `GET /repairs/matrículas`: Lista de matrículas ordenada e sem repetições.
+  - `GET /repairs/interv`: Lista de triplos (código, nome, descrição) das intervenções realizadas, sem duplicados.
+  - `POST /repairs`: Inserção de novos registos.
+  - `DELETE /repairs/:id`: Remoção de registos.
+
+### 3. Exercício 2: Interface (ex2)
+- **Tecnologias**: Node.js, Express, Pug, Axios, W3.CSS.
+- **Porta**: 16026.
+- **Funcionalidades**:
+  - **Página Principal**: Tabela com visão geral e links diretos para registos individuais e marcas.
+  - **Página de Registo (`/:id`)**: Detalhes completos da reparação, viatura e intervenções.
+  - **Página de Marca (`/:marca`)**: Listagem de modelos da marca e histórico de intervenções.
+- **Arquitetura**: A interface utiliza uma rota parametrizada única que distingue automaticamente entre um pedido de reparação (ObjectId de 24 hex) e um pedido de marca, garantindo conformidade com o enunciado.
+
+### 4. Instruções de Execução
+
+Para colocar o sistema em funcionamento, siga estes passos:
+
+1. **Orquestração Docker**: Na raiz do projeto, execute:
+   ```bash
+   docker-compose up --build
+   ```
+2. **Povoamento da Base de Dados**: Com os contentores ativos, execute localmente:
+   ```bash
+   node import_data.js
+   ```
+3. **Acesso**:
+   - Interface: http://localhost:16026
+   - API: http://localhost:16025/repairs
+
+### 5. Queries (Ponto 1.2)
+As queries desenvolvidas para a fase de warm-up encontram-se documentadas no ficheiro `queries.txt`.
