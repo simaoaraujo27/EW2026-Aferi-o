@@ -2,8 +2,10 @@ version: '3.8'
 
 services:
   mongodb:
-    image: mongo:4.4.18
-    command: mongod --nojournal
+    image: mongo:7.0
+    environment:
+      - MONGO_INITDB_SKIP_KERNEL_CHECK=true
+    command: mongod
     ports:
       - "27017:27017"
 
